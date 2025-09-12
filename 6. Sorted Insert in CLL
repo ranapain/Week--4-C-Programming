@@ -1,0 +1,13 @@
+struct CNode* sortedInsert(struct CNode* head, int x) {
+    struct CNode* t = (struct CNode*)malloc(sizeof(struct CNode));
+    t->data = x;
+    if (!head) { t->next = t; return t; }
+    struct CNode *cur = head;
+    if (x <= head->data) {
+        while (cur->next != head) cur = cur->next;
+        cur->next = t; t->next = head; return t;
+    }
+    while (cur->next != head && cur->next->data < x) cur = cur->next;
+    t->next = cur->next; cur->next = t;
+    return head;
+}
