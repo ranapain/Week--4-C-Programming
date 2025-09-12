@@ -1,0 +1,14 @@
+struct CNode {
+    int data;
+    struct CNode* next;
+};
+
+struct CNode* insertCLL(struct CNode* head, int x) {
+    struct CNode* t = (struct CNode*)malloc(sizeof(struct CNode));
+    t->data = x;
+    if (!head) { t->next = t; return t; }
+    t->next = head->next;
+    head->next = t;
+    int temp = head->data; head->data = t->data; t->data = temp;
+    return head;
+}
