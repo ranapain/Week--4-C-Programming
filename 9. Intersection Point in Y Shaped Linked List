@@ -1,0 +1,15 @@
+int getCount(struct Node* h) {
+    int c = 0; while (h) { c++; h = h->next; } return c;
+}
+int intersect(struct Node* h1, struct Node* h2) {
+    int n1 = getCount(h1), n2 = getCount(h2), d;
+    struct Node* big = h1, *small = h2;
+    if (n1 < n2) { big = h2; small = h1; d = n2-n1; }
+    else d = n1-n2;
+    while (d--) big = big->next;
+    while (big && small) {
+        if (big == small) return big->data;
+        big = big->next; small = small->next;
+    }
+    return -1;
+}
