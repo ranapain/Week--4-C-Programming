@@ -1,0 +1,15 @@
+#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+    int data;
+    struct Node* next, *prev;
+};
+
+struct Node* insertBegin(struct Node* head, int x) {
+    struct Node* t = (struct Node*)malloc(sizeof(struct Node));
+    t->data = x;
+    t->prev = NULL;
+    t->next = head;
+    if (head) head->prev = t;
+    return t;
+}
